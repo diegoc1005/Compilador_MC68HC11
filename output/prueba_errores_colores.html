@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>prueba_errores.lst</title>
+<style>
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    background: #ffffff;
+    color: #111111;
+    margin: 24px 36px;
+  }
+  h2 {
+    font-family: Arial, sans-serif;
+    color: #0b5394;
+    border-bottom: 2px solid #0b5394;
+    padding-bottom: 4px;
+    margin-top: 28px;
+  }
+  .legend {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  pre {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .op {
+    color: #d60000;
+    font-weight: bold;
+  }
+  .arg {
+    color: #0033cc;
+    font-weight: bold;
+  }
+  .err {
+    color: #b30000;
+    background: #ffe6e6;
+    font-weight: bold;
+    padding: 1px 4px;
+  }
+</style>
+</head>
+<body>
+  <h2>1. Listado (.LST) con Diferencia de Color (Punto Extra 1)</h2>
+  <div class="legend">El color <span class="op">rojo</span> indica un código de instrucción (Opcode). El color <span class="arg">azul</span> indica operandos.</div>
+  <pre>  1 :  Vacio                 : * =========================================================================
+  2 :  Vacio                 : * ARCHIVO DE PRUEBA PARA LOS 10 TIPOS DE ERRORES DEL COMPILADOR MC68HC11
+  3 :  Vacio                 : * Verifica los codigos oficiales 001 al 010 especificados por el profesor.
+  4 :  Vacio                 : * =========================================================================
+  5 :  Vacio                 : 
+  6 :  Vacio                 : *** DECLARACION DE VARIABLES Y CONSTANTES ***
+  7 :  Vacio                 : V1        EQU   $0032
+  8 :  Vacio                 : CONST1    EQU   $0015
+  9 :  Vacio                 : 
+ 10 :  Vacio                 :           ORG   $8000
+ 11 :  Vacio                 : INICIO
+ 12 :  8000 (<span class="op">01</span>)             :           NOP
+ 13 :  Vacio                 : 
+ 14 :  Vacio                 : * Error 001: CONSTANTE INEXISTENTE (usa # con un simbolo no declarado)
+ 15 :  <span class="err">8001 ERROR</span>            :           LDAA  #NO_DECL_CONST   <span class="err">&lt;&lt; ERROR 001 CONSTANTE INEXISTENTE (NO_DECL_CONST) &gt;&gt;</span>
+ 16 :  Vacio                 : 
+ 17 :  Vacio                 : * Error 002: VARIABLE INEXISTENTE (usa un simbolo sin # no declarado en instruccion de datos)
+ 18 :  <span class="err">8003 ERROR</span>            :           LDAA  NO_DECL_VAR   <span class="err">&lt;&lt; ERROR 002 VARIABLE INEXISTENTE (NO_DECL_VAR) &gt;&gt;</span>
+ 19 :  Vacio                 : 
+ 20 :  Vacio                 : * Error 003: ETIQUETA INEXISTENTE (salto a una etiqueta que no existe en el programa)
+ 21 :  <span class="err">8006 ERROR</span>            :           BEQ   ETIQUETA_FANTASMA   <span class="err">&lt;&lt; ERROR 003 ETIQUETA INEXISTENTE (ETIQUETA_FANTASMA) &gt;&gt;</span>
+ 22 :  Vacio                 : 
+ 23 :  Vacio                 : * Error 004: MNEMONICO INEXISTENTE (instruccion que no pertenece al set del MC68HC11)
+ 24 :  <span class="err">8008 ERROR</span>            :           COMPA #$10   <span class="err">&lt;&lt; ERROR 004 MNEMÓNICO INEXISTENTE (COMPA) &gt;&gt;</span>
+ 25 :  Vacio                 : 
+ 26 :  Vacio                 : * Error 005: INSTRUCCION CARECE DE OPERANDO(S) (LDAA y BNE requieren operando)
+ 27 :  <span class="err">8008 ERROR</span>            :           LDAA   <span class="err">&lt;&lt; ERROR 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (LDAA) &gt;&gt;</span>
+ 28 :  <span class="err">8008 ERROR</span>            :           BNE   <span class="err">&lt;&lt; ERROR 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (BNE) &gt;&gt;</span>
+ 29 :  Vacio                 : 
+ 30 :  Vacio                 : * Error 006: INSTRUCCION NO LLEVA OPERANDO(S) (MUL y ABA son inherentes)
+ 31 :  <span class="err">8008 ERROR</span>            :           MUL   $25,X   <span class="err">&lt;&lt; ERROR 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (MUL no lleva operandos) &gt;&gt;</span>
+ 32 :  <span class="err">8008 ERROR</span>            :           aba   $8000   <span class="err">&lt;&lt; ERROR 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (ABA no lleva operandos) &gt;&gt;</span>
+ 33 :  Vacio                 : 
+ 34 :  Vacio                 : * Error 007: MAGNITUD DE OPERANDO ERRONEA ($1789 excede 8 bits en LDAA IMM y en IND,Y)
+ 35 :  <span class="err">8008 ERROR</span>            :           LDAA  #$1789   <span class="err">&lt;&lt; ERROR 007 MAGNITUD DE OPERANDO ERRONEA (Magnitud errónea en LDAA #1789) &gt;&gt;</span>
+ 36 :  <span class="err">8008 ERROR</span>            :           asr   $8000,y   <span class="err">&lt;&lt; ERROR 007 MAGNITUD DE OPERANDO ERRONEA (Magnitud errónea para IND,Y: $8000,Y) &gt;&gt;</span>
+ 37 :  Vacio                 : 
+ 38 :  Vacio                 : * Error 008: SALTO RELATIVO MUY LEJANO (salto desde $0123 hasta INICIO en $8000 &gt; 127 bytes)
+ 39 :  Vacio                 :           ORG   $0123
+ 40 :  <span class="err">0123 ERROR</span>            :           BNE   INICIO   <span class="err">&lt;&lt; ERROR 008 SALTO RELATIVO MUY LEJANO (Desplazamiento 32475 fuera de [-128, +127]) &gt;&gt;</span>
+ 41 :  Vacio                 : 
+ 42 :  Vacio                 : * Error 009: INSTRUCCION CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (columna 1)
+ 43 :  <span class="err">0125 ERROR</span>            : JMP       INICIO   <span class="err">&lt;&lt; ERROR 009 INSTRUCCIÓN CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (JMP) &gt;&gt;</span>
+ 44 :  Vacio                 : 
+ 45 :  Vacio                 : * Error 010: NO SE ENCUENTRA END (la directiva END esta comentada con *)
+ 46 :  <span class="err">0125 ERROR</span>            : *         END   <span class="err">&lt;&lt; ERROR 010 NO SE ENCUENTRA END (Falta directiva END al final del archivo) &gt;&gt;</span></pre>
+
+  <h2>2. Código Objeto Formato Oficial de Motorola (.S19) con Diferencia de Color (Punto Extra 2)</h2>
+  <div class="legend">El color <span class="op">rojo</span> indica un código de instrucción. Los demás colores (<span class="arg">azul</span>) indican operandos.</div>
+  <pre>S1048000<span class="op">01</span>7A
+S9030000FC</pre>
+</body>
+</html>

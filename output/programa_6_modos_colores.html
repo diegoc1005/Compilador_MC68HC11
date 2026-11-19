@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>programa_6_modos.lst</title>
+<style>
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    background: #ffffff;
+    color: #111111;
+    margin: 24px 36px;
+  }
+  h2 {
+    font-family: Arial, sans-serif;
+    color: #0b5394;
+    border-bottom: 2px solid #0b5394;
+    padding-bottom: 4px;
+    margin-top: 28px;
+  }
+  .legend {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  pre {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .op {
+    color: #d60000;
+    font-weight: bold;
+  }
+  .arg {
+    color: #0033cc;
+    font-weight: bold;
+  }
+  .err {
+    color: #b30000;
+    background: #ffe6e6;
+    font-weight: bold;
+    padding: 1px 4px;
+  }
+</style>
+</head>
+<body>
+  <h2>1. Listado (.LST) con Diferencia de Color (Punto Extra 1)</h2>
+  <div class="legend">El color <span class="op">rojo</span> indica un código de instrucción (Opcode). El color <span class="arg">azul</span> indica operandos.</div>
+  <pre>  1 :  Vacio                 : * =========================================================================
+  2 :  Vacio                 : * PROGRAMA DE PRUEBA COMPLETO PARA EL MC68HC11 (COMPATIBLE CON THRSIM11)
+  3 :  Vacio                 : * Demuestra los 6 modos de direccionamiento, las 4 directivas (ORG, EQU,
+  4 :  Vacio                 : * FCB, END), comentarios con &#x27;*&#x27; y soporte de mayusculas y minusculas.
+  5 :  Vacio                 : * =========================================================================
+  6 :  Vacio                 : 
+  7 :  Vacio                 : * --- Declaracion de constantes y variables con EQU ---
+  8 :  Vacio                 : STACK_INI EQU   $00FF           * Tope de la pila en RAM
+  9 :  Vacio                 : ORDEN     EQU   $0000           * Variable en pagina cero (Modo DIR)
+ 10 :  Vacio                 : CONTADOR  EQU   $0001           * Variable contador en pagina cero (Modo DIR)
+ 11 :  Vacio                 : PUERTO_A  EQU   $1000           * Registro PORTA (Modo EXT)
+ 12 :  Vacio                 : DDRD      EQU   $1007           * Direccion de datos Puerto D (Modo EXT)
+ 13 :  Vacio                 : BAUD      EQU   $102B           * Registro BAUD serial (Modo EXT)
+ 14 :  Vacio                 : SCCR2     EQU   $102D           * Registro de control serial 2 (Modo EXT)
+ 15 :  Vacio                 : 
+ 16 :  Vacio                 :           ORG   $8000           * Direccion de inicio en memoria ROM
+ 17 :  Vacio                 : 
+ 18 :  Vacio                 : * 1. MODO INMEDIATO (IMM - 16 bits, 8 bits y caracter ASCII)
+ 19 :  Vacio                 : INICIO
+ 20 :  8000 (<span class="op">8E</span> <span class="arg">00 FF</span>)       :           LDS   #STACK_INI      * Inicializa apuntador de pila (IMM 16 bits)
+ 21 :  8003 (<span class="op">CE</span> <span class="arg">10 00</span>)       :           LDX   #$1000          * Carga base de registros en X (IMM 16 bits)
+ 22 :  8006 (<span class="op">18 CE</span> <span class="arg">00 10</span>)    :           ldy   #$0010          * Carga apuntador Y en minusculas (IMM 16 bits)
+ 23 :  800A (<span class="op">86</span> <span class="arg">3F</span>)          :           LDAA  #&#x27;?             * Carga caracter ASCII &#x27;?&#x27; ($3F) en A (IMM 8 bits)
+ 24 :  800C (<span class="op">C6</span> <span class="arg">30</span>)          :           ldab  #$30            * Carga constante $30 en B en minusculas (IMM 8 bits)
+ 25 :  Vacio                 : 
+ 26 :  Vacio                 : * 2. MODO DIRECTO (DIR - Direcciones de 8 bits: $00 a $FF)
+ 27 :  800E (<span class="op">97</span> <span class="arg">00</span>)          :           STAA  ORDEN           * Guarda A en localidad $00 (DIR)
+ 28 :  8010 (<span class="op">D7</span> <span class="arg">01</span>)          :           STAB  CONTADOR        * Guarda B en localidad $01 (DIR)
+ 29 :  8012 (<span class="op">96</span> <span class="arg">45</span>)          :           ldaa  $45             * Carga contenido de casillero $0045 (DIR)
+ 30 :  8014 (<span class="op">9B</span> <span class="arg">01</span>)          :           adda  CONTADOR        * Suma variable de pagina cero a A (DIR)
+ 31 :  Vacio                 : 
+ 32 :  Vacio                 : * 3. MODO EXTENDIDO (EXT - Direcciones de 16 bits: $0100 a $FFFF)
+ 33 :  8016 (<span class="op">7F</span> <span class="arg">00 02</span>)       :           CLR   $0002           * Limpia localidad usando EXT ($7F 00 02)
+ 34 :  8019 (<span class="op">B7</span> <span class="arg">10 00</span>)       :           STAA  PUERTO_A        * Guarda A en registro $1000 (EXT)
+ 35 :  801C (<span class="op">F7</span> <span class="arg">10 2B</span>)       :           STAB  BAUD            * Configura registro BAUD $102B (EXT)
+ 36 :  801F (<span class="op">86</span> <span class="arg">2C</span>)          :           ldaa  #$2C            * Habilita TX y RX
+ 37 :  8021 (<span class="op">B7</span> <span class="arg">10 2D</span>)       :           staa  SCCR2           * Escribe en $102D (EXT)
+ 38 :  Vacio                 : 
+ 39 :  Vacio                 : * 4. MODO INDEXADO (IND,X e IND,Y - Desplazamiento de 8 bits + X o Y)
+ 40 :  8024 (<span class="op">A6</span> <span class="arg">05</span>)          :           LDAA  $05,X           * Lee desde (X + $05) -&gt; Modo IND,X
+ 41 :  8026 (<span class="op">18 E6</span> <span class="arg">02</span>)       :           ldab  $02,y           * Lee desde (Y + $02) en minusculas -&gt; Modo IND,Y
+ 42 :  8029 (<span class="op">AB</span> <span class="arg">10</span>)          :           ADDA  $10,X           * Suma contenido de (X + $10) -&gt; Modo IND,X
+ 43 :  802B (<span class="op">18 A7</span> <span class="arg">00</span>)       :           STAA  $00,Y           * Guarda A en (Y + $00) -&gt; Modo IND,Y
+ 44 :  Vacio                 : 
+ 45 :  Vacio                 : * 5. MODO INHERENTE (INH - Instrucciones sin operando)
+ 46 :  Vacio                 : CICLO
+ 47 :  802E (<span class="op">01</span>)             :           NOP                   * No operacion (INH)
+ 48 :  802F (<span class="op">4F</span>)             :           clra                  * Limpia acumulador A en minusculas (INH)
+ 49 :  8030 (<span class="op">5C</span>)             :           INCB                  * Incrementa acumulador B (INH)
+ 50 :  8031 (<span class="op">1B</span>)             :           aba                   * Suma B + A -&gt; A (INH)
+ 51 :  8032 (<span class="op">18 08</span>)          :           iny                   * Incrementa registro Y (INH opcode 2 bytes: 18 08)
+ 52 :  8034 (<span class="op">18 09</span>)          :           dey                   * Decrementa registro Y (INH opcode 2 bytes: 18 09)
+ 53 :  8036 (<span class="op">09</span>)             :           DEX                   * Decrementa registro X (INH)
+ 54 :  Vacio                 : 
+ 55 :  Vacio                 : * 6. MODO RELATIVO (REL - Saltos condicionales e incondicionales con etiqueta)
+ 56 :  8037 (<span class="op">26</span> <span class="arg">F5</span>)          :           BNE   CICLO           * Salta hacia atras a CICLO si Z=0 (REL)
+ 57 :  8039 (<span class="op">27</span> <span class="arg">02</span>)          :           BEQ   FIN_PROG        * Salta hacia adelante a FIN_PROG si Z=1 (REL)
+ 58 :  Vacio                 : 
+ 59 :  Vacio                 : * Subrutina de ejemplo
+ 60 :  Vacio                 : SUB_RUT
+ 61 :  803B (<span class="op">43</span>)             :           COMA                  * Complemento a 1 de A (INH)
+ 62 :  803C (<span class="op">39</span>)             :           RTS                   * Retorno de subrutina (INH)
+ 63 :  Vacio                 : 
+ 64 :  Vacio                 : FIN_PROG
+ 65 :  803D (<span class="op">BD</span> <span class="arg">80 3B</span>)       :           JSR   SUB_RUT         * Llamada a subrutina (EXT)
+ 66 :  8040 (<span class="op">20</span> <span class="arg">BE</span>)          :           BRA   INICIO          * Reinicia ciclo principal (REL)
+ 67 :  Vacio                 : 
+ 68 :  Vacio                 : * Directiva FCB (Form Constant Byte)
+ 69 :  Vacio                 : TABLA_DAT
+ 70 :  8042 (<span class="arg">AA 55 0F</span>)       :           FCB   $AA,$55,$0F     * Bytes constantes almacenados en ROM
+ 71 :  Vacio                 : 
+ 72 :  Vacio                 :           END                   * Fin del programa</pre>
+
+  <h2>2. Código Objeto Formato Oficial de Motorola (.S19) con Diferencia de Color (Punto Extra 2)</h2>
+  <div class="legend">El color <span class="op">rojo</span> indica un código de instrucción. Los demás colores (<span class="arg">azul</span>) indican operandos.</div>
+  <pre>S1238000<span class="op">8E</span><span class="arg">00</span><span class="arg">FF</span><span class="op">CE</span><span class="arg">10</span><span class="arg">00</span><span class="op">18</span><span class="op">CE</span><span class="arg">00</span><span class="arg">10</span><span class="op">86</span><span class="arg">3F</span><span class="op">C6</span><span class="arg">30</span><span class="op">97</span><span class="arg">00</span><span class="op">D7</span><span class="arg">01</span><span class="op">96</span><span class="arg">45</span><span class="op">9B</span><span class="arg">01</span><span class="op">7F</span><span class="arg">00</span><span class="arg">02</span><span class="op">B7</span><span class="arg">10</span><span class="arg">00</span><span class="op">F7</span><span class="arg">10</span><span class="arg">2B</span><span class="op">86</span>5A
+S1238020<span class="arg">2C</span><span class="op">B7</span><span class="arg">10</span><span class="arg">2D</span><span class="op">A6</span><span class="arg">05</span><span class="op">18</span><span class="op">E6</span><span class="arg">02</span><span class="op">AB</span><span class="arg">10</span><span class="op">18</span><span class="op">A7</span><span class="arg">00</span><span class="op">01</span><span class="op">4F</span><span class="op">5C</span><span class="op">1B</span><span class="op">18</span><span class="op">08</span><span class="op">18</span><span class="op">09</span><span class="op">09</span><span class="op">26</span><span class="arg">F5</span><span class="op">27</span><span class="arg">02</span><span class="op">43</span><span class="op">39</span><span class="op">BD</span><span class="arg">80</span><span class="arg">3B</span>AE
+S1088040<span class="op">20</span><span class="arg">BE</span><span class="arg">AA</span><span class="arg">55</span><span class="arg">0F</span>4B
+S9030000FC</pre>
+</body>
+</html>

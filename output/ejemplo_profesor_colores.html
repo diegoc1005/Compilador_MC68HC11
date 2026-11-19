@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ejemplo_profesor.lst</title>
+<style>
+  body {
+    font-family: "Times New Roman", Georgia, serif;
+    background: #ffffff;
+    color: #111111;
+    margin: 24px 36px;
+  }
+  h2 {
+    font-family: Arial, sans-serif;
+    color: #0b5394;
+    border-bottom: 2px solid #0b5394;
+    padding-bottom: 4px;
+    margin-top: 28px;
+  }
+  .legend {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  pre {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 16px;
+    overflow-x: auto;
+  }
+  .op {
+    color: #d60000;
+    font-weight: bold;
+  }
+  .arg {
+    color: #0033cc;
+    font-weight: bold;
+  }
+  .err {
+    color: #b30000;
+    background: #ffe6e6;
+    font-weight: bold;
+    padding: 1px 4px;
+  }
+</style>
+</head>
+<body>
+  <h2>1. Listado (.LST) con Diferencia de Color (Punto Extra 1)</h2>
+  <div class="legend">El color <span class="op">rojo</span> indica un código de instrucción (Opcode). El color <span class="arg">azul</span> indica operandos.</div>
+  <pre>  1 :  Vacio                 : * =========================================================================
+  2 :  Vacio                 : * EJEMPLO OFICIAL DE LA PRESENTACION DEL PROFESOR
+  3 :  Vacio                 : * (Proceso de compilacion del ensamblador del MC68HC11 - Diapositivas 5 y 6)
+  4 :  Vacio                 : * =========================================================================
+  5 :  Vacio                 : 
+  6 :  Vacio                 : CONSTANTE EQU   $1789
+  7 :  Vacio                 : VAR       EQU   $0000
+  8 :  Vacio                 : VAR1      EQU   $0002
+  9 :  Vacio                 : VAR2      EQU   $0003
+ 10 :  Vacio                 : 
+ 11 :  Vacio                 :           ORG   $8000
+ 12 :  Vacio                 : INICIO
+ 13 :  8000 (<span class="op">CE</span> <span class="arg">17 89</span>)       :           LDX   #CONSTANTE
+ 14 :  Vacio                 : SALTO
+ 15 :  8003 (<span class="op">01</span>)             :           NOP
+ 16 :  8004 (<span class="op">01</span>)             :           NOP
+ 17 :  Vacio                 : SALTO1
+ 18 :  8005 (<span class="op">01</span>)             :           NOP
+ 19 :  8006 (<span class="op">01</span>)             :           NOP
+ 20 :  Vacio                 : SALTO2
+ 21 :  8007 (<span class="op">01</span>)             :           NOP
+ 22 :  8008 (<span class="op">01</span>)             :           NOP
+ 23 :  8009 (<span class="op">09</span>)             :           DEX
+ 24 :  800A (<span class="op">26</span> <span class="arg">F7</span>)          :           BNE   SALTO
+ 25 :  800C (<span class="op">22</span> <span class="arg">F7</span>)          :           BHI   SALTO1
+ 26 :  800E (<span class="op">13</span> <span class="arg">07 80 F5</span>)    :           BRCLR $07,#$80 SALTO2
+ 27 :  8012 (<span class="op">1F</span> <span class="arg">05 AA 16</span>)    :           BRCLR $05,X,#$AA SALTE
+ 28 :  8016 (<span class="op">12</span> <span class="arg">7C 33 12</span>)    :           BRSET $7C,#$33 SALTE
+ 29 :  801A (<span class="op">18 1E</span> <span class="arg">89 40 0D</span>) :           BRSET $89,Y,#$40 SALTE
+ 30 :  801F (<span class="op">15</span> <span class="arg">55 77</span>)       :           BCLR  $55,#$77
+ 31 :  8022 (<span class="op">14</span> <span class="arg">49 80</span>)       :           BSET  $49,#$80
+ 32 :  8025 (<span class="op">1D</span> <span class="arg">70 88</span>)       :           BCLR  $70,X,#$88
+ 33 :  8028 (<span class="op">18 1C</span> <span class="arg">91 7C</span>)    :           BSET  $91,Y,#$7C
+ 34 :  Vacio                 : SALTE
+ 35 :  802C (<span class="op">7E</span> <span class="arg">80 00</span>)       :           JMP   INICIO
+ 36 :  Vacio                 :           END</pre>
+
+  <h2>2. Código Objeto Formato Oficial de Motorola (.S19) con Diferencia de Color (Punto Extra 2)</h2>
+  <div class="legend">El color <span class="op">rojo</span> indica un código de instrucción. Los demás colores (<span class="arg">azul</span>) indican operandos.</div>
+  <pre>S1238000<span class="op">CE</span><span class="arg">17</span><span class="arg">89</span><span class="op">01</span><span class="op">01</span><span class="op">01</span><span class="op">01</span><span class="op">01</span><span class="op">01</span><span class="op">09</span><span class="op">26</span><span class="arg">F7</span><span class="op">22</span><span class="arg">F7</span><span class="op">13</span><span class="arg">07</span><span class="arg">80</span><span class="arg">F5</span><span class="op">1F</span><span class="arg">05</span><span class="arg">AA</span><span class="arg">16</span><span class="op">12</span><span class="arg">7C</span><span class="arg">33</span><span class="arg">12</span><span class="op">18</span><span class="op">1E</span><span class="arg">89</span><span class="arg">40</span><span class="arg">0D</span><span class="op">15</span>42
+S1128020<span class="arg">55</span><span class="arg">77</span><span class="op">14</span><span class="arg">49</span><span class="arg">80</span><span class="op">1D</span><span class="arg">70</span><span class="arg">88</span><span class="op">18</span><span class="op">1C</span><span class="arg">91</span><span class="arg">7C</span><span class="op">7E</span><span class="arg">80</span><span class="arg">00</span>50
+S9030000FC</pre>
+</body>
+</html>

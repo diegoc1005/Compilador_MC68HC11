@@ -1,0 +1,76 @@
+  1 :  Vacio                 : * =========================================================================
+  2 :  Vacio                 : * PROGRAMA DE PRUEBA COMPLETO PARA EL MC68HC11 (COMPATIBLE CON THRSIM11)
+  3 :  Vacio                 : * Demuestra los 6 modos de direccionamiento, las 4 directivas (ORG, EQU,
+  4 :  Vacio                 : * FCB, END), comentarios con '*' y soporte de mayusculas y minusculas.
+  5 :  Vacio                 : * =========================================================================
+  6 :  Vacio                 : 
+  7 :  Vacio                 : * --- Declaracion de constantes y variables con EQU ---
+  8 :  Vacio                 : STACK_INI EQU   $00FF           * Tope de la pila en RAM
+  9 :  Vacio                 : ORDEN     EQU   $0000           * Variable en pagina cero (Modo DIR)
+ 10 :  Vacio                 : CONTADOR  EQU   $0001           * Variable contador en pagina cero (Modo DIR)
+ 11 :  Vacio                 : PUERTO_A  EQU   $1000           * Registro PORTA (Modo EXT)
+ 12 :  Vacio                 : DDRD      EQU   $1007           * Direccion de datos Puerto D (Modo EXT)
+ 13 :  Vacio                 : BAUD      EQU   $102B           * Registro BAUD serial (Modo EXT)
+ 14 :  Vacio                 : SCCR2     EQU   $102D           * Registro de control serial 2 (Modo EXT)
+ 15 :  Vacio                 : 
+ 16 :  Vacio                 :           ORG   $8000           * Direccion de inicio en memoria ROM
+ 17 :  Vacio                 : 
+ 18 :  Vacio                 : * 1. MODO INMEDIATO (IMM - 16 bits, 8 bits y caracter ASCII)
+ 19 :  Vacio                 : INICIO
+ 20 :  8000 (8E 00 FF)       :           LDS   #STACK_INI      * Inicializa apuntador de pila (IMM 16 bits)
+ 21 :  8003 (CE 10 00)       :           LDX   #$1000          * Carga base de registros en X (IMM 16 bits)
+ 22 :  8006 (18 CE 00 10)    :           ldy   #$0010          * Carga apuntador Y en minusculas (IMM 16 bits)
+ 23 :  800A (86 3F)          :           LDAA  #'?             * Carga caracter ASCII '?' ($3F) en A (IMM 8 bits)
+ 24 :  800C (C6 30)          :           ldab  #$30            * Carga constante $30 en B en minusculas (IMM 8 bits)
+ 25 :  Vacio                 : 
+ 26 :  Vacio                 : * 2. MODO DIRECTO (DIR - Direcciones de 8 bits: $00 a $FF)
+ 27 :  800E (97 00)          :           STAA  ORDEN           * Guarda A en localidad $00 (DIR)
+ 28 :  8010 (D7 01)          :           STAB  CONTADOR        * Guarda B en localidad $01 (DIR)
+ 29 :  8012 (96 45)          :           ldaa  $45             * Carga contenido de casillero $0045 (DIR)
+ 30 :  8014 (9B 01)          :           adda  CONTADOR        * Suma variable de pagina cero a A (DIR)
+ 31 :  Vacio                 : 
+ 32 :  Vacio                 : * 3. MODO EXTENDIDO (EXT - Direcciones de 16 bits: $0100 a $FFFF)
+ 33 :  8016 (7F 00 02)       :           CLR   $0002           * Limpia localidad usando EXT ($7F 00 02)
+ 34 :  8019 (B7 10 00)       :           STAA  PUERTO_A        * Guarda A en registro $1000 (EXT)
+ 35 :  801C (F7 10 2B)       :           STAB  BAUD            * Configura registro BAUD $102B (EXT)
+ 36 :  801F (86 2C)          :           ldaa  #$2C            * Habilita TX y RX
+ 37 :  8021 (B7 10 2D)       :           staa  SCCR2           * Escribe en $102D (EXT)
+ 38 :  Vacio                 : 
+ 39 :  Vacio                 : * 4. MODO INDEXADO (IND,X e IND,Y - Desplazamiento de 8 bits + X o Y)
+ 40 :  8024 (A6 05)          :           LDAA  $05,X           * Lee desde (X + $05) -> Modo IND,X
+ 41 :  8026 (18 E6 02)       :           ldab  $02,y           * Lee desde (Y + $02) en minusculas -> Modo IND,Y
+ 42 :  8029 (AB 10)          :           ADDA  $10,X           * Suma contenido de (X + $10) -> Modo IND,X
+ 43 :  802B (18 A7 00)       :           STAA  $00,Y           * Guarda A en (Y + $00) -> Modo IND,Y
+ 44 :  Vacio                 : 
+ 45 :  Vacio                 : * 5. MODO INHERENTE (INH - Instrucciones sin operando)
+ 46 :  Vacio                 : CICLO
+ 47 :  802E (01)             :           NOP                   * No operacion (INH)
+ 48 :  802F (4F)             :           clra                  * Limpia acumulador A en minusculas (INH)
+ 49 :  8030 (5C)             :           INCB                  * Incrementa acumulador B (INH)
+ 50 :  8031 (1B)             :           aba                   * Suma B + A -> A (INH)
+ 51 :  8032 (18 08)          :           iny                   * Incrementa registro Y (INH opcode 2 bytes: 18 08)
+ 52 :  8034 (18 09)          :           dey                   * Decrementa registro Y (INH opcode 2 bytes: 18 09)
+ 53 :  8036 (09)             :           DEX                   * Decrementa registro X (INH)
+ 54 :  Vacio                 : 
+ 55 :  Vacio                 : * 6. MODO RELATIVO (REL - Saltos condicionales e incondicionales con etiqueta)
+ 56 :  8037 (26 F5)          :           BNE   CICLO           * Salta hacia atras a CICLO si Z=0 (REL)
+ 57 :  8039 (27 02)          :           BEQ   FIN_PROG        * Salta hacia adelante a FIN_PROG si Z=1 (REL)
+ 58 :  Vacio                 : 
+ 59 :  Vacio                 : * Subrutina de ejemplo
+ 60 :  Vacio                 : SUB_RUT
+ 61 :  803B (43)             :           COMA                  * Complemento a 1 de A (INH)
+ 62 :  803C (39)             :           RTS                   * Retorno de subrutina (INH)
+ 63 :  Vacio                 : 
+ 64 :  Vacio                 : FIN_PROG
+ 65 :  803D (BD 80 3B)       :           JSR   SUB_RUT         * Llamada a subrutina (EXT)
+ 66 :  8040 (20 BE)          :           BRA   INICIO          * Reinicia ciclo principal (REL)
+ 67 :  Vacio                 : 
+ 68 :  Vacio                 : * Directiva FCB (Form Constant Byte)
+ 69 :  Vacio                 : TABLA_DAT
+ 70 :  8042 (AA 55 0F)       :           FCB   $AA,$55,$0F     * Bytes constantes almacenados en ROM
+ 71 :  Vacio                 : 
+ 72 :  Vacio                 :           END                   * Fin del programa
+
+===========================================================================
+COMPILACIÓN SIN ERRORES (0 errores detectados)
+===========================================================================

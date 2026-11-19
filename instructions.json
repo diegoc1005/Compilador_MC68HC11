@@ -1,0 +1,614 @@
+{
+  "ABA": {
+    "INH": "1B"
+  },
+  "ABX": {
+    "INH": "3A"
+  },
+  "ABY": {
+    "INH": "183A"
+  },
+  "ADCA": {
+    "IMM": "89",
+    "DIR": "99",
+    "IND,X": "A9",
+    "IND,Y": "18A9",
+    "EXT": "B9"
+  },
+  "ADCB": {
+    "IMM": "C9",
+    "DIR": "D9",
+    "IND,X": "E9",
+    "IND,Y": "18E9",
+    "EXT": "F9"
+  },
+  "ADDA": {
+    "IMM": "8B",
+    "DIR": "9B",
+    "IND,X": "AB",
+    "IND,Y": "18AB",
+    "EXT": "BB"
+  },
+  "ADDB": {
+    "IMM": "CB",
+    "DIR": "DB",
+    "IND,X": "EB",
+    "IND,Y": "18EB",
+    "EXT": "FB"
+  },
+  "ADDD": {
+    "IMM": "C3",
+    "DIR": "D3",
+    "IND,X": "E3",
+    "IND,Y": "18E3",
+    "EXT": "F3"
+  },
+  "ANDA": {
+    "IMM": "84",
+    "DIR": "94",
+    "IND,X": "A4",
+    "IND,Y": "18A4",
+    "EXT": "B4"
+  },
+  "ANDB": {
+    "IMM": "C4",
+    "DIR": "D4",
+    "IND,X": "E4",
+    "IND,Y": "18E4",
+    "EXT": "F4"
+  },
+  "ASL": {
+    "IND,X": "68",
+    "IND,Y": "1868",
+    "EXT": "78"
+  },
+  "ASLA": {
+    "INH": "48"
+  },
+  "ASLB": {
+    "INH": "58"
+  },
+  "ASLD": {
+    "INH": "05"
+  },
+  "ASR": {
+    "IND,X": "67",
+    "IND,Y": "1867",
+    "EXT": "77"
+  },
+  "ASRA": {
+    "INH": "47"
+  },
+  "ASRB": {
+    "INH": "57"
+  },
+  "BCC": {
+    "REL": "24"
+  },
+  "BCLR": {
+    "DIR": "15",
+    "IND,X": "1D",
+    "IND,Y": "181D"
+  },
+  "BCS": {
+    "REL": "25"
+  },
+  "BEQ": {
+    "REL": "27"
+  },
+  "BGE": {
+    "REL": "2C"
+  },
+  "BGT": {
+    "REL": "2E"
+  },
+  "BHI": {
+    "REL": "22"
+  },
+  "BHS": {
+    "REL": "24"
+  },
+  "BITA": {
+    "IMM": "85",
+    "DIR": "95",
+    "IND,X": "A5",
+    "IND,Y": "18A5",
+    "EXT": "B5"
+  },
+  "BITB": {
+    "IMM": "C5",
+    "DIR": "D5",
+    "IND,X": "E5",
+    "IND,Y": "18E5",
+    "EXT": "F5"
+  },
+  "BLE": {
+    "REL": "2F"
+  },
+  "BLO": {
+    "REL": "25"
+  },
+  "BLS": {
+    "REL": "23"
+  },
+  "BLT": {
+    "REL": "2D"
+  },
+  "BMI": {
+    "REL": "2B"
+  },
+  "BNE": {
+    "REL": "26"
+  },
+  "BPL": {
+    "REL": "2A"
+  },
+  "BRA": {
+    "REL": "20"
+  },
+  "BRCLR": {
+    "DIR": "13",
+    "IND,X": "1F",
+    "IND,Y": "181F"
+  },
+  "BRN": {
+    "REL": "21"
+  },
+  "BRSET": {
+    "DIR": "12",
+    "IND,X": "1E",
+    "IND,Y": "181E"
+  },
+  "BSET": {
+    "DIR": "14",
+    "IND,X": "1C",
+    "IND,Y": "181C"
+  },
+  "BSR": {
+    "REL": "8D"
+  },
+  "BVC": {
+    "REL": "28"
+  },
+  "BVS": {
+    "REL": "29"
+  },
+  "CBA": {
+    "INH": "11"
+  },
+  "CLC": {
+    "INH": "0C"
+  },
+  "CLI": {
+    "INH": "0E"
+  },
+  "CLR": {
+    "IND,X": "6F",
+    "IND,Y": "186F",
+    "EXT": "7F"
+  },
+  "CLRA": {
+    "INH": "4F"
+  },
+  "CLRB": {
+    "INH": "5F"
+  },
+  "CLV": {
+    "INH": "0A"
+  },
+  "CMPA": {
+    "IMM": "81",
+    "DIR": "91",
+    "IND,X": "A1",
+    "IND,Y": "18A1",
+    "EXT": "B1"
+  },
+  "CMPB": {
+    "IMM": "C1",
+    "DIR": "D1",
+    "IND,X": "E1",
+    "IND,Y": "18E1",
+    "EXT": "F1"
+  },
+  "COM": {
+    "IND,X": "63",
+    "IND,Y": "1863",
+    "EXT": "73"
+  },
+  "COMA": {
+    "INH": "43"
+  },
+  "COMB": {
+    "INH": "53"
+  },
+  "CPD": {
+    "IMM": "1A83",
+    "DIR": "1A93",
+    "IND,X": "1AA3",
+    "IND,Y": "CDA3",
+    "EXT": "1AB3"
+  },
+  "CPX": {
+    "IMM": "8C",
+    "DIR": "9C",
+    "IND,X": "AC",
+    "IND,Y": "CDAC",
+    "EXT": "BC"
+  },
+  "CPY": {
+    "IMM": "188C",
+    "DIR": "189C",
+    "IND,X": "1AAC",
+    "IND,Y": "18AC",
+    "EXT": "18BC"
+  },
+  "DAA": {
+    "INH": "19"
+  },
+  "DEC": {
+    "IND,X": "6A",
+    "IND,Y": "186A",
+    "EXT": "7A"
+  },
+  "DECA": {
+    "INH": "4A"
+  },
+  "DECB": {
+    "INH": "5A"
+  },
+  "DES": {
+    "INH": "34"
+  },
+  "DEX": {
+    "INH": "09"
+  },
+  "DEY": {
+    "INH": "1809"
+  },
+  "EORA": {
+    "IMM": "88",
+    "DIR": "98",
+    "IND,X": "A8",
+    "IND,Y": "18A8",
+    "EXT": "B8"
+  },
+  "EORB": {
+    "IMM": "C8",
+    "DIR": "D8",
+    "IND,X": "E8",
+    "IND,Y": "18E8",
+    "EXT": "F8"
+  },
+  "FDIV": {
+    "INH": "03"
+  },
+  "IDIV": {
+    "INH": "02"
+  },
+  "INC": {
+    "IND,X": "6C",
+    "IND,Y": "186C",
+    "EXT": "7C"
+  },
+  "INCA": {
+    "INH": "4C"
+  },
+  "INCB": {
+    "INH": "5C"
+  },
+  "INS": {
+    "INH": "31"
+  },
+  "INX": {
+    "INH": "08"
+  },
+  "INY": {
+    "INH": "1808"
+  },
+  "JMP": {
+    "IND,X": "6E",
+    "IND,Y": "186E",
+    "EXT": "7E"
+  },
+  "JSR": {
+    "DIR": "9D",
+    "IND,X": "AD",
+    "IND,Y": "18AD",
+    "EXT": "BD"
+  },
+  "LDAA": {
+    "IMM": "86",
+    "DIR": "96",
+    "IND,X": "A6",
+    "IND,Y": "18A6",
+    "EXT": "B6"
+  },
+  "LDAB": {
+    "IMM": "C6",
+    "DIR": "D6",
+    "IND,X": "E6",
+    "IND,Y": "18E6",
+    "EXT": "F6"
+  },
+  "LDD": {
+    "IMM": "CC",
+    "DIR": "DC",
+    "IND,X": "EC",
+    "IND,Y": "18EC",
+    "EXT": "FC"
+  },
+  "LDS": {
+    "IMM": "8E",
+    "DIR": "9E",
+    "IND,X": "AE",
+    "IND,Y": "18AE",
+    "EXT": "BE"
+  },
+  "LDX": {
+    "IMM": "CE",
+    "DIR": "DE",
+    "IND,X": "EE",
+    "IND,Y": "CDEE",
+    "EXT": "FE"
+  },
+  "LDY": {
+    "IMM": "18CE",
+    "DIR": "18DE",
+    "IND,X": "1AEE",
+    "IND,Y": "18EE",
+    "EXT": "18FE"
+  },
+  "LSL": {
+    "IND,X": "68",
+    "IND,Y": "1868",
+    "EXT": "78"
+  },
+  "LSLA": {
+    "INH": "48"
+  },
+  "LSLB": {
+    "INH": "58"
+  },
+  "LSLD": {
+    "INH": "05"
+  },
+  "LSR": {
+    "IND,X": "64",
+    "IND,Y": "1864",
+    "EXT": "74"
+  },
+  "LSRA": {
+    "INH": "44"
+  },
+  "LSRB": {
+    "INH": "54"
+  },
+  "LSRD": {
+    "INH": "04"
+  },
+  "MUL": {
+    "INH": "3D"
+  },
+  "NEG": {
+    "IND,X": "60",
+    "IND,Y": "1860",
+    "EXT": "70"
+  },
+  "NEGA": {
+    "INH": "40"
+  },
+  "NEGB": {
+    "INH": "50"
+  },
+  "NOP": {
+    "INH": "01"
+  },
+  "ORAA": {
+    "IMM": "8A",
+    "DIR": "9A",
+    "IND,X": "AA",
+    "IND,Y": "18AA",
+    "EXT": "BA"
+  },
+  "ORAB": {
+    "IMM": "CA",
+    "DIR": "DA",
+    "IND,X": "EA",
+    "IND,Y": "18EA",
+    "EXT": "FA"
+  },
+  "PSHA": {
+    "INH": "36"
+  },
+  "PSHB": {
+    "INH": "37"
+  },
+  "PSHX": {
+    "INH": "3C"
+  },
+  "PSHY": {
+    "INH": "183C"
+  },
+  "PULA": {
+    "INH": "32"
+  },
+  "PULB": {
+    "INH": "33"
+  },
+  "PULX": {
+    "INH": "38"
+  },
+  "PULY": {
+    "INH": "1838"
+  },
+  "ROL": {
+    "IND,X": "69",
+    "IND,Y": "1869",
+    "EXT": "79"
+  },
+  "ROLA": {
+    "INH": "49"
+  },
+  "ROLB": {
+    "INH": "59"
+  },
+  "ROR": {
+    "IND,X": "66",
+    "IND,Y": "1866",
+    "EXT": "76"
+  },
+  "RORA": {
+    "INH": "46"
+  },
+  "RORB": {
+    "INH": "56"
+  },
+  "RTI": {
+    "INH": "3B"
+  },
+  "RTL": {
+    "INH": "3B"
+  },
+  "RTS": {
+    "INH": "39"
+  },
+  "SBA": {
+    "INH": "10"
+  },
+  "SBCA": {
+    "IMM": "82",
+    "DIR": "92",
+    "IND,X": "A2",
+    "IND,Y": "18A2",
+    "EXT": "B2"
+  },
+  "SBCB": {
+    "IMM": "C2",
+    "DIR": "D2",
+    "IND,X": "E2",
+    "IND,Y": "18E2",
+    "EXT": "F2"
+  },
+  "SEC": {
+    "INH": "0D"
+  },
+  "SEI": {
+    "INH": "0F"
+  },
+  "SEV": {
+    "INH": "0B"
+  },
+  "STAA": {
+    "DIR": "97",
+    "IND,X": "A7",
+    "IND,Y": "18A7",
+    "EXT": "B7"
+  },
+  "STAB": {
+    "DIR": "D7",
+    "IND,X": "E7",
+    "IND,Y": "18E7",
+    "EXT": "F7"
+  },
+  "STD": {
+    "DIR": "DD",
+    "IND,X": "ED",
+    "IND,Y": "18ED",
+    "EXT": "FD"
+  },
+  "STOP": {
+    "INH": "CF"
+  },
+  "STS": {
+    "DIR": "9F",
+    "IND,X": "AF",
+    "IND,Y": "18AF",
+    "EXT": "BF"
+  },
+  "STX": {
+    "DIR": "DF",
+    "IND,X": "EF",
+    "IND,Y": "CDEF",
+    "EXT": "FF"
+  },
+  "STY": {
+    "DIR": "18DF",
+    "IND,X": "1AEF",
+    "IND,Y": "18EF",
+    "EXT": "18FF"
+  },
+  "SUBA": {
+    "IMM": "80",
+    "DIR": "90",
+    "IND,X": "A0",
+    "IND,Y": "18A0",
+    "EXT": "B0"
+  },
+  "SUBB": {
+    "IMM": "C0",
+    "DIR": "D0",
+    "IND,X": "E0",
+    "IND,Y": "18E0",
+    "EXT": "F0"
+  },
+  "SUBD": {
+    "IMM": "83",
+    "DIR": "93",
+    "IND,X": "A3",
+    "IND,Y": "18A3",
+    "EXT": "B3"
+  },
+  "SWI": {
+    "INH": "3F"
+  },
+  "TAB": {
+    "INH": "16"
+  },
+  "TAP": {
+    "INH": "06"
+  },
+  "TBA": {
+    "INH": "17"
+  },
+  "TEST": {
+    "INH": "00"
+  },
+  "TETS": {
+    "INH": "00"
+  },
+  "TPA": {
+    "INH": "07"
+  },
+  "TST": {
+    "IND,X": "6D",
+    "IND,Y": "186D",
+    "EXT": "7D"
+  },
+  "TSTA": {
+    "INH": "4D"
+  },
+  "TSTB": {
+    "INH": "5D"
+  },
+  "TSX": {
+    "INH": "30"
+  },
+  "TSY": {
+    "INH": "1830"
+  },
+  "TXS": {
+    "INH": "35"
+  },
+  "TYS": {
+    "INH": "1835"
+  },
+  "WAI": {
+    "INH": "3E"
+  },
+  "XGDX": {
+    "INH": "8F"
+  },
+  "XGDY": {
+    "INH": "188F"
+  }
+}

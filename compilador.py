@@ -1,110 +1,88 @@
 import os
 import sys
 from analizador_lexico import AnalizadorLexico
-from ensamblador_hc11 import EnsambladorHC11
-from generador_salidas import GeneradorSalidas
-
+from analizador_sintactico import AnalizadorSintactico
+from generador_s19 import GeneradorS19
+from generador_lst import GeneradorLST
 
 DIR_BASE = os.path.dirname(os.path.abspath(__file__))
 CARPETA_FUENTES = os.path.join(DIR_BASE, "programas_fuente")
 CARPETA_SALIDAS = os.path.join(DIR_BASE, "archivos_generados")
 
 
-def abrir_archivo_fuente(ruta):
-    """
-    Abre un archivo de texto codificado en ANSI (cp1252 / latin-1) o UTF-8
-    con extensión *.asc o *.asm (Requisito VI).
-    """
+def abrir_archivo_ansi(ruta):
+    """Abre un archivo *.asc o *.asm codificado en ANSI (cp1252 / latin-1) o UTF-8."""
     with open(ruta, "rb") as f:
         datos = f.read()
-
-    for codificacion in ("cp1252", "latin-1", "utf-8-sig"):
+    for cod in ("cp1252", "latin-1", "utf-8-sig"):
         try:
-            texto = datos.decode(codificacion)
-            return texto.splitlines()
+            return datos.decode(cod).splitlines()
         except UnicodeDecodeError:
             continue
-
     return datos.decode("latin-1", errors="replace").splitlines()
 
 
 def procesar_archivo(nombre_o_ruta):
-    """Ejecuta el proceso completo de compilación de un archivo .asc o .asm."""
+    """Ejecuta las fases de análisis léxico, sintáctico (2 pasadas) y generación de .LST y .S19."""
     os.makedirs(CARPETA_FUENTES, exist_ok=True)
     os.makedirs(CARPETA_SALIDAS, exist_ok=True)
 
-    if os.path.exists(nombre_o_ruta):
-        ruta_entrada = nombre_o_ruta
-    else:
-        ruta_entrada = os.path.join(CARPETA_FUENTES, nombre_o_ruta)
-
-    if not os.path.exists(ruta_entrada):
-        print(f"Error: No se encontró el archivo '{ruta_entrada}'.")
+    ruta = nombre_o_ruta if os.path.exists(nombre_o_ruta) else os.path.join(CARPETA_FUENTES, nombre_o_ruta)
+    if not os.path.exists(ruta):
+        print(f"Error: No existe el archivo '{ruta}'.")
         return False
 
-    nombre_archivo = os.path.basename(ruta_entrada)
-    nombre_base, extension = os.path.splitext(nombre_archivo)
-    if extension.lower() not in (".asc", ".asm"):
-        print(f"Error: Extensión '{extension}' no válida. Se requiere *.asc o *.asm.")
+    nombre_archivo = os.path.basename(ruta)
+    base, ext = os.path.splitext(nombre_archivo)
+    if ext.lower() not in (".asc", ".asm"):
+        print(f"Error: Extensión '{ext}' no válida (use *.asc o *.asm).")
         return False
 
     print("=" * 75)
     print(f"COMPILADOR BÁSICO MC68HC11 - Archivo: {nombre_archivo}")
     print("=" * 75)
 
-    lineas_fuente = abrir_archivo_fuente(ruta_entrada)
-    codigo_completo = "\n".join(lineas_fuente)
+    lineas = abrir_archivo_ansi(ruta)
+    elementos = AnalizadorLexico("\n".join(lineas)).analizar()
 
-    # 1. Análisis léxico
-    lexico = AnalizadorLexico(codigo_completo)
-    elementos = lexico.analizar()
+    # Pasada 1: Análisis sintáctico y tabla de símbolos
+    sintactico = AnalizadorSintactico(elementos)
+    ast = sintactico.analizar()
 
-    # 2. Compilación en 2 pasadas (modos de direccionamiento, directivas y errores 001-010)
-    ensamblador = EnsambladorHC11(elementos)
-    registros_ast = ensamblador.compilar()
+    # Pasada 2: Traducción a código máquina y generación de archivos .S19
+    gen_s19 = GeneradorS19(ast, sintactico.etiquetas, sintactico.simbolos_equ, sintactico.errores, sintactico.dir_inicial)
+    ast_resuelto = gen_s19.traducir_ast()
 
-    # 3. Generación de archivos de salida (.LST, .S19 propuesto y .S19 oficial Motorola con colores)
-    generador = GeneradorSalidas(
-        registros_ast=registros_ast,
-        lineas_fuente=lineas_fuente,
-        errores=ensamblador.errores,
-        dir_inicial=ensamblador.direccion_inicial,
-    )
+    ruta_lst = os.path.join(CARPETA_SALIDAS, base + ".LST")
+    ruta_s19 = os.path.join(CARPETA_SALIDAS, base + ".S19")
+    ruta_s19_mot = os.path.join(CARPETA_SALIDAS, base + "_MOTOROLA.S19")
+    ruta_html = os.path.join(CARPETA_SALIDAS, base + "_COLORES.html")
 
-    ruta_lst = os.path.join(CARPETA_SALIDAS, nombre_base + ".LST")
-    ruta_s19 = os.path.join(CARPETA_SALIDAS, nombre_base + ".S19")
-    ruta_s19_motorola = os.path.join(CARPETA_SALIDAS, nombre_base + "_MOTOROLA.S19")
-    ruta_colores_html = os.path.join(CARPETA_SALIDAS, nombre_base + "_COLORES.html")
-
-    lineas_lst_html = generador.guardar_lst(ruta_lst, mostrar_terminal=True)
-    generador.guardar_s19_propuesto(ruta_s19)
-    registros_s19 = generador.guardar_s19_motorola(ruta_s19_motorola, mostrar_terminal=True)
-    generador.guardar_archivo_colores_html(ruta_colores_html, lineas_lst_html, registros_s19)
+    # Generación de listado .LST y archivos .S19
+    gen_lst = GeneradorLST(ast_resuelto, lineas, gen_s19.errores)
+    lst_html = gen_lst.guardar_lst(ruta_lst, mostrar_terminal=True)
+    gen_s19.guardar_s19_propuesto(ruta_s19)
+    s19_mot = gen_s19.guardar_s19_motorola(ruta_s19_mot, mostrar_terminal=True)
+    gen_lst.guardar_archivo_colores(ruta_html, lst_html, s19_mot)
 
     print("\n--- ARCHIVOS GENERADOS ---")
     print(f"  * Listado (.LST)                : {ruta_lst}")
     print(f"  * Código objeto propuesto (.S19): {ruta_s19}")
-    print(f"  * Código objeto Motorola (.S19) : {ruta_s19_motorola}")
-    print(f"  * Archivo con colores (Opcional): {ruta_colores_html}")
-    print(f"  * Bytes generados: {generador.total_bytes} | Errores detectados: {len(ensamblador.errores)}")
+    print(f"  * Código objeto Motorola (.S19) : {ruta_s19_mot}")
+    print(f"  * Archivo con colores (Opcional): {ruta_html}")
+    print(f"  * Bytes generados: {gen_s19.total_bytes} | Errores detectados: {len(gen_s19.errores)}")
     return True
 
 
 def main():
     os.makedirs(CARPETA_FUENTES, exist_ok=True)
     os.makedirs(CARPETA_SALIDAS, exist_ok=True)
-
     if len(sys.argv) == 2:
         procesar_archivo(sys.argv[1])
     else:
-        archivos = sorted(
-            f for f in os.listdir(CARPETA_FUENTES) if f.lower().endswith((".asc", ".asm"))
-        )
-        if not archivos:
-            print(f"Coloque sus archivos *.asc o *.asm en la carpeta: {CARPETA_FUENTES}")
-            return
-        for archivo in archivos:
-            procesar_archivo(archivo)
+        archivos = sorted(f for f in os.listdir(CARPETA_FUENTES) if f.lower().endswith((".asc", ".asm")))
+        for a in archivos:
+            procesar_archivo(a)
             print()
 
 

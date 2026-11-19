@@ -95,7 +95,7 @@ class GeneradorLST:
             for e in self.errores:
                 lineas_plano.append(f"  Línea {e.linea:3d}: {e.mensaje}")
 
-        with open(ruta_lst, "w", encoding="utf-8") as f:
+        with open(ruta_lst, "w", encoding="cp1252", newline="\r\n", errors="replace") as f:
             f.write("\n".join(lineas_plano) + "\n")
         return lineas_html
 

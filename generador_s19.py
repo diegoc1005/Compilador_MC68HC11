@@ -159,7 +159,7 @@ class GeneradorS19:
                 bloque = datos[i:i + 16]
                 hex_str = " ".join(f"{b['valor']:02X}" for b in bloque)
                 lineas.append(f"<{inicio + i:04X}> {hex_str}")
-        with open(ruta_s19, "w", encoding="utf-8") as f:
+        with open(ruta_s19, "w", encoding="cp1252", newline="\r\n") as f:
             f.write("\n".join(lineas) + ("\n" if lineas else ""))
 
     def guardar_s19_motorola(self, ruta_motorola, mostrar_terminal=True):
@@ -181,7 +181,7 @@ class GeneradorS19:
                 registros.append({"plano": f"{cab}{plano}{suf}", "ansi": f"{cab}{ansi}{suf}", "html": f"{cab}{html_d}{suf}"})
 
         registros.append({"plano": "S9030000FC", "ansi": "S9030000FC", "html": "S9030000FC"})
-        with open(ruta_motorola, "w", encoding="utf-8") as f:
+        with open(ruta_motorola, "w", encoding="cp1252", newline="\r\n") as f:
             for r in registros:
                 f.write(r["plano"] + "\n")
 

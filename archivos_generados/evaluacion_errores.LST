@@ -21,15 +21,15 @@
  21:   Vacio                 :           BEQ   ETIQUETA_FANTASMA   [ERROR 003 ETIQUETA INEXISTENTE (ETIQUETA_FANTASMA)]
  22:   Vacio                 : 
  23:   Vacio                 : * Error 004: MNEMONICO INEXISTENTE (instruccion que no pertenece al set del MC68HC11)
- 24:   Vacio                 :           COMPA #$10   [ERROR 004 MNEMÃ“NICO INEXISTENTE (COMPA)]
+ 24:   Vacio                 :           COMPA #$10   [ERROR 004 MNEMÓNICO INEXISTENTE (COMPA)]
  25:   Vacio                 : 
  26:   Vacio                 : * Error 005: INSTRUCCION CARECE DE OPERANDO(S) (LDAA y BNE requieren operando)
- 27:   Vacio                 :           LDAA   [ERROR 005 INSTRUCCIÃ“N CARECE DE OPERANDO(S) (LDAA)]
- 28:   Vacio                 :           BNE   [ERROR 005 INSTRUCCIÃ“N CARECE DE OPERANDO(S) (BNE)]
+ 27:   Vacio                 :           LDAA   [ERROR 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (LDAA)]
+ 28:   Vacio                 :           BNE   [ERROR 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (BNE)]
  29:   Vacio                 : 
  30:   Vacio                 : * Error 006: INSTRUCCION NO LLEVA OPERANDO(S) (MUL y ABA son inherentes)
- 31:   Vacio                 :           MUL   $25,X   [ERROR 006 INSTRUCCIÃ“N NO LLEVA OPERANDO(S) (MUL)]
- 32:   Vacio                 :           aba   $8000   [ERROR 006 INSTRUCCIÃ“N NO LLEVA OPERANDO(S) (ABA)]
+ 31:   Vacio                 :           MUL   $25,X   [ERROR 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (MUL)]
+ 32:   Vacio                 :           aba   $8000   [ERROR 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (ABA)]
  33:   Vacio                 : 
  34:   Vacio                 : * Error 007: MAGNITUD DE OPERANDO ERRONEA ($1789 excede 8 bits en LDAA IMM y en IND,Y)
  35:   Vacio                 :           LDAA  #$1789   [ERROR 007 MAGNITUD DE OPERANDO ERRONEA (#1789)]
@@ -40,23 +40,23 @@
  40:   Vacio                 :           BNE   INICIO   [ERROR 008 SALTO RELATIVO MUY LEJANO (INICIO)]
  41:   Vacio                 : 
  42:   Vacio                 : * Error 009: INSTRUCCION CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (columna 1)
- 43:   Vacio                 : JMP       INICIO   [ERROR 009 INSTRUCCIÃ“N CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (JMP)]
+ 43:   Vacio                 : JMP       INICIO   [ERROR 009 INSTRUCCIÓN CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (JMP)]
  44:   Vacio                 : 
  45:   Vacio                 : * Error 010: NO SE ENCUENTRA END (la directiva END esta comentada con *)
  46:   Vacio                 : *         END   [ERROR 010 NO SE ENCUENTRA END]
 
 ---------------------------------------------------------------------------
 ERRORES DETECTADOS (13):
-  LÃ­nea  15: 001 CONSTANTE INEXISTENTE (NO_DECL_CONST)
-  LÃ­nea  18: 002 VARIABLE INEXISTENTE (NO_DECL_VAR)
-  LÃ­nea  21: 003 ETIQUETA INEXISTENTE (ETIQUETA_FANTASMA)
-  LÃ­nea  24: 004 MNEMÃ“NICO INEXISTENTE (COMPA)
-  LÃ­nea  27: 005 INSTRUCCIÃ“N CARECE DE OPERANDO(S) (LDAA)
-  LÃ­nea  28: 005 INSTRUCCIÃ“N CARECE DE OPERANDO(S) (BNE)
-  LÃ­nea  31: 006 INSTRUCCIÃ“N NO LLEVA OPERANDO(S) (MUL)
-  LÃ­nea  32: 006 INSTRUCCIÃ“N NO LLEVA OPERANDO(S) (ABA)
-  LÃ­nea  35: 007 MAGNITUD DE OPERANDO ERRONEA (#1789)
-  LÃ­nea  36: 007 MAGNITUD DE OPERANDO ERRONEA ($8000,Y)
-  LÃ­nea  40: 008 SALTO RELATIVO MUY LEJANO (INICIO)
-  LÃ­nea  43: 009 INSTRUCCIÃ“N CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (JMP)
-  LÃ­nea  46: 010 NO SE ENCUENTRA END
+  Línea  15: 001 CONSTANTE INEXISTENTE (NO_DECL_CONST)
+  Línea  18: 002 VARIABLE INEXISTENTE (NO_DECL_VAR)
+  Línea  21: 003 ETIQUETA INEXISTENTE (ETIQUETA_FANTASMA)
+  Línea  24: 004 MNEMÓNICO INEXISTENTE (COMPA)
+  Línea  27: 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (LDAA)
+  Línea  28: 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (BNE)
+  Línea  31: 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (MUL)
+  Línea  32: 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (ABA)
+  Línea  35: 007 MAGNITUD DE OPERANDO ERRONEA (#1789)
+  Línea  36: 007 MAGNITUD DE OPERANDO ERRONEA ($8000,Y)
+  Línea  40: 008 SALTO RELATIVO MUY LEJANO (INICIO)
+  Línea  43: 009 INSTRUCCIÓN CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (JMP)
+  Línea  46: 010 NO SE ENCUENTRA END

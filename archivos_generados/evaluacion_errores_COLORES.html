@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Listado y Código Objeto con Diferencia de Color - MC68HC11</title>
+<style>
+  body { font-family: "Times New Roman", serif; background: #fff; color: #000; margin: 24px 36px; }
+  h3 { font-family: Arial, sans-serif; color: #0b5394; margin-top: 24px; }
+  pre { font-family: "Consolas", "Courier New", monospace; font-size: 14px; line-height: 1.5; border: 1px solid #ccc; padding: 14px; }
+  .op { color: #d60000; font-weight: bold; }
+  .arg { color: #0033cc; font-weight: bold; }
+  .err { color: #b30000; background: #ffe6e6; font-weight: bold; padding: 1px 4px; }
+</style>
+</head>
+<body>
+  <h3>Listado (.LST) con diferencia de color entre códigos de instrucción y operandos</h3>
+  <p><b>El color <span class="op">rojo</span> indica un código de instrucción. El color <span class="arg">azul</span> indica operandos.</b></p>
+  <pre>  1:   Vacio                 : * =========================================================================
+  2:   Vacio                 : * ARCHIVO DE PRUEBA PARA LOS 10 TIPOS DE ERRORES DEL COMPILADOR MC68HC11
+  3:   Vacio                 : * Verifica los codigos oficiales 001 al 010 especificados por el profesor.
+  4:   Vacio                 : * =========================================================================
+  5:   Vacio                 : 
+  6:   Vacio                 : *** DECLARACION DE VARIABLES Y CONSTANTES ***
+  7:   Vacio                 : V1        EQU   $0032
+  8:   Vacio                 : CONST1    EQU   $0015
+  9:   Vacio                 : 
+ 10:   Vacio                 :           ORG   $8000
+ 11:   Vacio                 : INICIO
+ 12:   8000 (<span class="op">01</span>)             :           NOP
+ 13:   Vacio                 : 
+ 14:   Vacio                 : * Error 001: CONSTANTE INEXISTENTE (usa # con un simbolo no declarado)
+ 15:   Vacio                 :           LDAA  #NO_DECL_CONST   <span class="err">[ERROR 001 CONSTANTE INEXISTENTE (NO_DECL_CONST)]</span>
+ 16:   Vacio                 : 
+ 17:   Vacio                 : * Error 002: VARIABLE INEXISTENTE (usa un simbolo sin # no declarado en instruccion de datos)
+ 18:   Vacio                 :           LDAA  NO_DECL_VAR   <span class="err">[ERROR 002 VARIABLE INEXISTENTE (NO_DECL_VAR)]</span>
+ 19:   Vacio                 : 
+ 20:   Vacio                 : * Error 003: ETIQUETA INEXISTENTE (salto a una etiqueta que no existe en el programa)
+ 21:   Vacio                 :           BEQ   ETIQUETA_FANTASMA   <span class="err">[ERROR 003 ETIQUETA INEXISTENTE (ETIQUETA_FANTASMA)]</span>
+ 22:   Vacio                 : 
+ 23:   Vacio                 : * Error 004: MNEMONICO INEXISTENTE (instruccion que no pertenece al set del MC68HC11)
+ 24:   Vacio                 :           COMPA #$10   <span class="err">[ERROR 004 MNEMÓNICO INEXISTENTE (COMPA)]</span>
+ 25:   Vacio                 : 
+ 26:   Vacio                 : * Error 005: INSTRUCCION CARECE DE OPERANDO(S) (LDAA y BNE requieren operando)
+ 27:   Vacio                 :           LDAA   <span class="err">[ERROR 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (LDAA)]</span>
+ 28:   Vacio                 :           BNE   <span class="err">[ERROR 005 INSTRUCCIÓN CARECE DE OPERANDO(S) (BNE)]</span>
+ 29:   Vacio                 : 
+ 30:   Vacio                 : * Error 006: INSTRUCCION NO LLEVA OPERANDO(S) (MUL y ABA son inherentes)
+ 31:   Vacio                 :           MUL   $25,X   <span class="err">[ERROR 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (MUL)]</span>
+ 32:   Vacio                 :           aba   $8000   <span class="err">[ERROR 006 INSTRUCCIÓN NO LLEVA OPERANDO(S) (ABA)]</span>
+ 33:   Vacio                 : 
+ 34:   Vacio                 : * Error 007: MAGNITUD DE OPERANDO ERRONEA ($1789 excede 8 bits en LDAA IMM y en IND,Y)
+ 35:   Vacio                 :           LDAA  #$1789   <span class="err">[ERROR 007 MAGNITUD DE OPERANDO ERRONEA (#1789)]</span>
+ 36:   Vacio                 :           asr   $8000,y   <span class="err">[ERROR 007 MAGNITUD DE OPERANDO ERRONEA ($8000,Y)]</span>
+ 37:   Vacio                 : 
+ 38:   Vacio                 : * Error 008: SALTO RELATIVO MUY LEJANO (salto desde $0123 hasta INICIO en $8000 &gt; 127 bytes)
+ 39:   Vacio                 :           ORG   $0123
+ 40:   Vacio                 :           BNE   INICIO   <span class="err">[ERROR 008 SALTO RELATIVO MUY LEJANO (INICIO)]</span>
+ 41:   Vacio                 : 
+ 42:   Vacio                 : * Error 009: INSTRUCCION CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (columna 1)
+ 43:   Vacio                 : JMP       INICIO   <span class="err">[ERROR 009 INSTRUCCIÓN CARECE DE ALMENOS UN ESPACIO RELATIVO AL MARGEN (JMP)]</span>
+ 44:   Vacio                 : 
+ 45:   Vacio                 : * Error 010: NO SE ENCUENTRA END (la directiva END esta comentada con *)
+ 46:   Vacio                 : *         END   <span class="err">[ERROR 010 NO SE ENCUENTRA END]</span></pre>
+
+  <h3>Código objeto (.S19) con el formato oficial de Motorola y diferencia de color</h3>
+  <p><b>El color <span class="op">rojo</span> indica un código de instrucción. Los demás colores (<span class="arg">azul</span>) indican operandos.</b></p>
+  <pre>S1048000<span class="op">01</span>7A
+S9030000FC</pre>
+</body>
+</html>

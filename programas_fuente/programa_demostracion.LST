@@ -1,0 +1,129 @@
+  ADDR B1 B2 B3 B4 C:\Users\puful\Documents\UNAM\5to semestre\      PAGE       1
+
+                   * ===========================================================
+.                  ==============
+                   * PROGRAMA DE PRUEBA COMPLETO PARA EL MC68HC11 (COMPATIBLE
+.                  CON THRSIM11)
+                   * Demuestra los 6 modos de direccionamiento, las 4 directivas
+.                  (ORG, EQU,
+                   * FCB, END), comentarios con '*' y soporte de mayusculas y
+.                  minusculas.
+                   * ===========================================================
+.                  ==============
+
+                   * --- Declaracion de constantes y variables con EQU ---
+                   STACK_INI EQU   $00FF           * Tope de la pila en RAM
+                   ORDEN     EQU   $0000           * Variable en pagina cero
+.                  (Modo DIR)
+                   CONTADOR  EQU   $0001           * Variable contador en pagina
+.                  cero (Modo DIR)
+                   PUERTO_A  EQU   $1000           * Registro PORTA (Modo EXT)
+                   DDRD      EQU   $1007           * Direccion de datos Puerto D
+.                  (Modo EXT)
+                   BAUD      EQU   $102B           * Registro BAUD serial (Modo
+.                  EXT)
+                   SCCR2     EQU   $102D           * Registro de control serial
+.                  2 (Modo EXT)
+
+                             ORG   $8000           * Direccion de inicio en
+.                  memoria ROM
+
+                   * 1. MODO INMEDIATO (IMM - 16 bits, 8 bits y caracter ASCII)
+                   INICIO
+  8000 8E 00 FF              LDS   #STACK_INI      * Inicializa apuntador de
+.                  pila (IMM 16 bits)
+  8003 CE 10 00              LDX   #$1000          * Carga base de registros en
+.                  X (IMM 16 bits)
+  8006 18 CE 00 10           ldy   #$0010          * Carga apuntador Y en
+.                  minusculas (IMM 16 bits)
+  800A 86 3F                 LDAA  #'?             * Carga caracter ASCII '?'
+.                  ($3F) en A (IMM 8 bits)
+  800C C6 30                 ldab  #$30            * Carga constante $30 en B en
+.                  minusculas (IMM 8 bits)
+
+                   * 2. MODO DIRECTO (DIR - Direcciones de 8 bits: $00 a $FF)
+  800E 97 00                 STAA  ORDEN           * Guarda A en localidad $00
+.                  (DIR)
+  8010 D7 01                 STAB  CONTADOR        * Guarda B en localidad $01
+.                  (DIR)
+  8012 96 45                 ldaa  $45             * Carga contenido de
+.                  casillero $0045 (DIR)
+  8014 9B 01                 adda  CONTADOR        * Suma variable de pagina
+.                  cero a A (DIR)
+
+                   * 3. MODO EXTENDIDO (EXT - Direcciones de 16 bits: $0100 a
+.                  $FFFF)
+  8016 7F 00 02              CLR   $0002           * Limpia localidad usando EXT
+.                  ($7F 00 02)
+  8019 B7 10 00              STAA  PUERTO_A        * Guarda A en registro $1000
+.                  (EXT)
+  801C F7 10 2B              STAB  BAUD            * Configura registro BAUD
+.                  $102B (EXT)
+  801F 86 2C                 ldaa  #$2C            * Habilita TX y RX
+  8021 B7 10 2D              staa  SCCR2           * Escribe en $102D (EXT)
+
+                   * 4. MODO INDEXADO (IND,X e IND,Y - Desplazamiento de 8 bits
+.                  + X o Y)
+  8024 A6 05                 LDAA  $05,X           * Lee desde (X + $05) -> Modo
+  ADDR B1 B2 B3 B4 C:\Users\puful\Documents\UNAM\5to semestre\      PAGE       2
+
+.                  IND,X
+  8026 18 E6 02              ldab  $02,y           * Lee desde (Y + $02) en
+.                  minusculas -> Modo IND,Y
+  8029 AB 10                 ADDA  $10,X           * Suma contenido de (X + $10)
+.                  -> Modo IND,X
+  802B 18 A7 00              STAA  $00,Y           * Guarda A en (Y + $00) ->
+.                  Modo IND,Y
+
+                   * 5. MODO INHERENTE (INH - Instrucciones sin operando)
+                   CICLO
+  802E 01                    NOP                   * No operacion (INH)
+  802F 4F                    clra                  * Limpia acumulador A en
+.                  minusculas (INH)
+  8030 5C                    INCB                  * Incrementa acumulador B
+.                  (INH)
+  8031 1B                    aba                   * Suma B + A -> A (INH)
+  8032 18 08                 iny                   * Incrementa registro Y (INH
+.                  opcode 2 bytes: 18 08)
+  8034 18 09                 dey                   * Decrementa registro Y (INH
+.                  opcode 2 bytes: 18 09)
+  8036 09                    DEX                   * Decrementa registro X (INH)
+
+                   * 6. MODO RELATIVO (REL - Saltos condicionales e
+.                  incondicionales con etiqueta)
+  8037 26 F5                 BNE   CICLO           * Salta hacia atras a CICLO
+.                  si Z=0 (REL)
+  8039 27 02                 BEQ   FIN_PROG        * Salta hacia adelante a FIN_
+.                  PROG si Z=1 (REL)
+
+                   * Subrutina de ejemplo
+                   SUB_RUT
+  803B 43                    COMA                  * Complemento a 1 de A (INH)
+  803C 39                    RTS                   * Retorno de subrutina (INH)
+
+                   FIN_PROG
+  803D BD 80 3B              JSR   SUB_RUT         * Llamada a subrutina (EXT)
+  8040 20 BE                 BRA   INICIO          * Reinicia ciclo principal
+.                  (REL)
+
+                   * Directiva FCB (Form Constant Byte)
+                   TABLA_DAT
+  8042 AA 55 0F              FCB   $AA,$55,$0F     * Bytes constantes
+.                  almacenados en ROM
+
+                             END                   * Fin del programa
+
+  Symbol Table 
+
+  SUB_RUT            803B
+  SCCR2              102D
+  FIN_PROG           803D
+  BAUD               102B
+  TABLA_DAT          8042
+  CICLO              802E
+  CONTADOR           0001
+  ORDEN              0000
+  STACK_INI          00FF
+  DDRD               1007
+  PUERTO_A           1000
+  INICIO             8000
